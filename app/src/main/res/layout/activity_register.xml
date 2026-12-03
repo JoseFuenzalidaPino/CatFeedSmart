@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F8F5"
+    android:fillViewport="true"
+    tools:context=".RegisterActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="32dp">
+
+        <!-- ICONO DE LA APLICACION -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🐾"
+            android:textSize="55sp"
+            android:layout_marginBottom="12dp" />
+
+        <!-- NOMBRE DE LA APLICACION -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CatFeed Smart"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:textColor="#2E7D32" />
+
+        <!-- SUBTITULO -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Alimentación inteligente para tu mascota"
+            android:textSize="14sp"
+            android:textColor="#64748B"
+            android:gravity="center"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="32dp" />
+
+        <!-- TITULO DEL REGISTRO -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Crear cuenta"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#263238"
+            android:layout_marginBottom="24dp" />
+
+        <!-- CAMPO NOMBRE -->
+        <EditText
+            android:id="@+id/etNombre"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:hint="Nombre completo"
+            android:inputType="textPersonName"
+            android:autofillHints="personName"
+            android:backgroundTint="#2E7D32"
+            android:textColor="#263238"
+            android:textColorHint="#64748B"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- CAMPO CORREO -->
+        <EditText
+            android:id="@+id/etCorreoRegistro"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:hint="Correo electrónico"
+            android:inputType="textEmailAddress"
+            android:autofillHints="emailAddress"
+            android:backgroundTint="#2E7D32"
+            android:textColor="#263238"
+            android:textColorHint="#64748B"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- CAMPO CONTRASENA -->
+        <EditText
+            android:id="@+id/etContrasenaRegistro"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:hint="Contraseña"
+            android:inputType="textPassword"
+            android:autofillHints="newPassword"
+            android:backgroundTint="#2E7D32"
+            android:textColor="#263238"
+            android:textColorHint="#64748B"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- CONFIRMAR CONTRASENA -->
+        <EditText
+            android:id="@+id/etConfirmarContrasena"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:hint="Confirmar contraseña"
+            android:inputType="textPassword"
+            android:autofillHints="newPassword"
+            android:backgroundTint="#2E7D32"
+            android:textColor="#263238"
+            android:textColorHint="#64748B"
+            android:padding="12dp"
+            android:layout_marginBottom="24dp" />
+
+        <!-- BOTON REGISTRARSE -->
+        <Button
+            android:id="@+id/btnRegistrarse"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Registrarse"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#2E7D32" />
+
+        <!-- VOLVER AL INICIO DE SESION -->
+        <TextView
+            android:id="@+id/tvVolverLogin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:gravity="center"
+            android:text="¿Ya tienes cuenta? Inicia sesión"
+            android:textColor="#2E7D32"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_marginTop="16dp" />
+
+        <!-- PIE DE PAGINA -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CatFeed Smart · IoT"
+            android:textSize="12sp"
+            android:textColor="#64748B"
+            android:layout_marginTop="32dp" />
+
+    </LinearLayout>
+
+</ScrollView>

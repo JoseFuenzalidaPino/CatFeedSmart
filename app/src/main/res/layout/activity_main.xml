@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F8F5"
+    android:fillViewport="true"
+    tools:context=".MainActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="32dp">
+
+        <!-- ICONO DE LA APLICACION -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🐾"
+            android:textSize="65sp"
+            android:layout_marginBottom="12dp" />
+
+        <!-- NOMBRE DE LA APLICACION -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CatFeed Smart"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:textColor="#2E7D32" />
+
+        <!-- SUBTITULO -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Alimentación inteligente para tu mascota"
+            android:textSize="14sp"
+            android:textColor="#64748B"
+            android:gravity="center"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="40dp" />
+
+        <!-- TITULO INICIO DE SESION -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Iniciar sesión"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#263238"
+            android:layout_marginBottom="24dp" />
+
+        <!-- CAMPO CORREO -->
+        <EditText
+            android:id="@+id/etCorreo"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:hint="Correo electrónico"
+            android:inputType="textEmailAddress"
+            android:autofillHints="emailAddress"
+            android:backgroundTint="#2E7D32"
+            android:textColor="#263238"
+            android:textColorHint="#64748B"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- CAMPO CONTRASENA -->
+        <EditText
+            android:id="@+id/etContrasena"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:hint="Contraseña"
+            android:inputType="textPassword"
+            android:autofillHints="password"
+            android:backgroundTint="#2E7D32"
+            android:textColor="#263238"
+            android:textColorHint="#64748B"
+            android:padding="12dp"
+            android:layout_marginBottom="24dp" />
+
+        <!-- BOTON INICIAR SESION -->
+        <Button
+            android:id="@+id/btnIniciarSesion"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Iniciar sesión"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#2E7D32" />
+
+        <!-- SEPARADOR -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp">
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="#CBD5E1" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="o"
+                android:textSize="14sp"
+                android:textColor="#64748B"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="#CBD5E1" />
+
+        </LinearLayout>
+
+        <!-- BOTON CONTINUAR CON GOOGLE -->
+        <com.google.android.material.button.MaterialButton
+            xmlns:app="http://schemas.android.com/apk/res-auto"
+            android:id="@+id/btnGoogle"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Continuar con Google"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textColor="#263238"
+            app:backgroundTint="#FFFFFF"
+            app:strokeColor="#CBD5E1"
+            app:strokeWidth="1dp"
+            app:cornerRadius="28dp" />
+
+        <!-- BOTON REGISTRARSE -->
+        <TextView
+            android:id="@+id/tvRegistrarse"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:gravity="center"
+            android:text="¿No tienes cuenta? Regístrate"
+            android:textColor="#2E7D32"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_marginTop="16dp" />
+
+        <!-- PIE DE PAGINA -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CatFeed Smart · IoT"
+            android:textSize="12sp"
+            android:textColor="#64748B"
+            android:layout_marginTop="40dp" />
+
+    </LinearLayout>
+
+</ScrollView>

@@ -1,0 +1,32 @@
+# Archivos de Android Studio
+*.iml
+/.idea/
+.DS_Store
+
+# Archivos generados por Gradle
+.gradle/
+.kotlin/
+build/
+local.properties
+
+# Archivos generados durante el desarrollo
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# Configuracion de Firebase
+google-services.json
+
+# Claves privadas y credenciales
+*.jks
+*.keystore
+*.pem
+*.key
+keystore.properties
+secrets.properties
+.env
+.env.*
+service-account*.json
+*firebase-adminsdk*.json

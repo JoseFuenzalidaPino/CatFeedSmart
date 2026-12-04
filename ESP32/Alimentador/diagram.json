@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "author": "Jose Fuenzalida Pino",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 48, "left": 4.84, "attrs": {} },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -65.7,
+      "left": -23.3,
+      "attrs": { "distance": "2" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 84.4, "left": 134.4, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "ultrasonic1:VCC", "esp:5V", "red", [ "v0", "h-67.2", "v220.8" ] ],
+    [ "ultrasonic1:GND", "esp:GND.1", "black", [ "v19.2", "h-68.4", "v153.6" ] ],
+    [ "esp:18", "ultrasonic1:TRIG", "green", [ "h9.6", "v-105.6", "h-67.2", "v-9.6" ] ],
+    [ "ultrasonic1:ECHO", "esp:19", "green", [ "v9.6", "h66.4", "v105.6" ] ],
+    [ "servo1:GND", "esp:GND.1", "black", [ "h0", "v-96", "h-144", "v163.2" ] ],
+    [ "servo1:PWM", "esp:23", "green", [ "h-19.2", "v-67" ] ],
+    [ "servo1:V+", "esp:5V", "red", [ "h-9.6", "v124.9", "h-124.8", "v-9.6" ] ]
+  ],
+  "dependencies": {}
+}

@@ -1,10 +1,38 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     id("com.google.gms.google-services")
 }
 
+// CARGAR CONFIGURACION MQTT DESDE LOCAL.PROPERTIES
+val localProperties = Properties()
+
+val localPropertiesFile = rootProject.file("local.properties")
+
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.inputStream().use {
+        localProperties.load(it)
+    }
+}
+
+// OBTENER CREDENCIALES MQTT
+val mqttBroker = localProperties.getProperty("mqtt.broker", "")
+val mqttUsername = localProperties.getProperty("mqtt.username", "")
+val mqttPassword = localProperties.getProperty("mqtt.password", "")
+
+// PREPARAR VALORES PARA BUILDCONFIG
+fun buildConfigString(value: String): String {
+    return "\"" + value
+        .replace("\\", "\\\\")
+        .replace("\"", "\\\"")
+        .replace("\n", "\\n")
+        .replace("\r", "\\r") + "\""
+}
+
 android {
     namespace = "com.example.catfeedsmart"
+
     compileSdk {
         version = release(37)
     }
@@ -17,13 +45,41 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // CONFIGURACION MQTT SEGURA
+        buildConfigField(
+            "String",
+            "MQTT_BROKER",
+            buildConfigString(mqttBroker)
+        )
+
+        buildConfigField(
+            "String",
+            "MQTT_USERNAME",
+            buildConfigString(mqttUsername)
+        )
+
+        buildConfigField(
+            "String",
+            "MQTT_PASSWORD",
+            buildConfigString(mqttPassword)
+        )
+    }
+
+    // HABILITAR BUILDCONFIG
+    buildFeatures {
+        buildConfig = true
     }
 
     buildTypes {
         release {
             optimization {
                 enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+                packageScope = setOf(
+                    "androidx.**",
+                    "kotlin.**",
+                    "kotlinx.**"
+                )
             }
         }
     }

@@ -23,6 +23,11 @@ import com.google.firebase.firestore.FieldValue
 import org.eclipse.paho.client.mqttv3.*
 import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence
 import java.util.UUID
+import java.security.KeyStore
+import java.security.cert.CertificateFactory
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManagerFactory
 import org.json.JSONObject
 
 class DashboardActivity : AppCompatActivity() {
@@ -46,7 +51,10 @@ class DashboardActivity : AppCompatActivity() {
     private lateinit var cardAlertaSeguridad: MaterialCardView
 
     // CONFIGURACION MQTT
-    private val broker = "tcp://broker.hivemq.com:1883"
+    private val broker = BuildConfig.MQTT_BROKER
+    private val mqttUsername = BuildConfig.MQTT_USERNAME
+    private val mqttPassword = BuildConfig.MQTT_PASSWORD
+    private val fabricaTLS by lazy { crearFabricaTLS() }
 
     private val topicEstado = "catfeed/demo2026/estado"
     private val topicControl = "catfeed/demo2026/control"
@@ -292,6 +300,7 @@ class DashboardActivity : AppCompatActivity() {
                         reconnect: Boolean,
                         serverURI: String?
                     ) {
+                        Log.i("CatFeedTLS", "Conexion MQTT TLS establecida")
 
                         runOnUiThread {
 
@@ -414,6 +423,23 @@ class DashboardActivity : AppCompatActivity() {
         }
     }
 
+    // VALIDAR CERTIFICADO CA DEL BROKER MQTT
+    private fun crearFabricaTLS(): SSLSocketFactory {
+        val certificado = resources.openRawResource(R.raw.emqxsl_ca).use {
+            CertificateFactory.getInstance("X.509").generateCertificate(it)
+        }
+        val almacen = KeyStore.getInstance(KeyStore.getDefaultType()).apply {
+            load(null, null)
+            setCertificateEntry("emqx-ca", certificado)
+        }
+        val confianza = TrustManagerFactory.getInstance(
+            TrustManagerFactory.getDefaultAlgorithm()
+        ).apply { init(almacen) }
+        return SSLContext.getInstance("TLS").apply {
+            init(null, confianza.trustManagers, null)
+        }.socketFactory
+    }
+
     // CONECTAR AL BROKER
     private fun conectarMQTT() {
 
@@ -428,7 +454,14 @@ class DashboardActivity : AppCompatActivity() {
 
         try {
 
+            require(broker.startsWith("ssl://") && mqttUsername.isNotBlank() && mqttPassword.isNotBlank()) {
+                "Configuracion MQTT TLS incompleta"
+            }
             val opciones = MqttConnectOptions().apply {
+                userName = mqttUsername
+                password = mqttPassword.toCharArray()
+                socketFactory = fabricaTLS
+                isHttpsHostnameVerificationEnabled = true
 
                 isAutomaticReconnect = true
                 isCleanSession = true
@@ -451,6 +484,7 @@ class DashboardActivity : AppCompatActivity() {
                         asyncActionToken: IMqttToken?,
                         exception: Throwable?
                     ) {
+                        Log.e("CatFeedTLS", "Error de conexion MQTT TLS", exception)
 
                         runOnUiThread {
 

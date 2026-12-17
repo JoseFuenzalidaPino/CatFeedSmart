@@ -185,6 +185,9 @@ class DashboardActivity : AppCompatActivity() {
         val btnVerHistorial =
             findViewById<Button>(R.id.btnVerHistorial)
 
+        val btnVerEstadisticas =
+            findViewById<Button>(R.id.btnVerEstadisticas)
+
         tvConexion =
             findViewById(R.id.tvConexion)
 
@@ -251,6 +254,10 @@ class DashboardActivity : AppCompatActivity() {
         btnVerHistorial.setOnClickListener {
 
             startActivity(Intent(this, HistorialActivity::class.java))
+        }
+
+        btnVerEstadisticas.setOnClickListener {
+            startActivity(Intent(this, EstadisticasActivity::class.java))
         }
 
         // BOTON CERRAR SESION

@@ -186,3 +186,26 @@ Los tres componentes deben utilizar el mismo broker y tópicos compatibles, pero
     2026
 ---
 Proyecto desarrollado con fines académicos para demostrar la integración de microcontroladores, comunicación inalámbrica, aplicaciones móviles y servicios en la nube.
+
+## Módulo de estadísticas y escalabilidad
+
+CatFeed Smart incorpora un módulo de estadísticas que permite visualizar y analizar los registros almacenados en Firebase Cloud Firestore durante los últimos siete días.
+
+### Funcionalidades
+
+- Contador de dispensaciones de alimento.
+- Contador de bloqueos de seguridad.
+- Contador de reinicios del sistema.
+- Contador de lecturas del sensor ultrasónico.
+- Gráfico de barras de dispensaciones por día.
+- Gráfico circular de distribución de lecturas del nivel de comida.
+- Actualización manual de estadísticas.
+- Consulta de registros asociados al usuario autenticado.
+
+### Escalabilidad
+
+La incorporación de este módulo demuestra la capacidad del sistema para integrar nuevas funcionalidades aprovechando la arquitectura y los datos existentes, sin modificar el funcionamiento de los microcontroladores ni la comunicación MQTT mediante TLS.
+
+Su estructura modular permite incorporar futuras mejoras, como reportes mensuales, alertas inteligentes, análisis de tendencias y nuevos indicadores.
+
+Actualmente, el módulo analiza hasta 1.000 registros recientes y advierte cuando los resultados pueden estar incompletos. Como mejora futura, se contempla implementar consultas paginadas o datos agregados para gestionar mayores volúmenes de información.

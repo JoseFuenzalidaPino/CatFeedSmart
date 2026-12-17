@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#F4F8F5" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="🐾 CatFeed Smart" android:textSize="26sp" android:textColor="#2E7D32" android:gravity="center" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Estadísticas del alimentador" android:textSize="23sp" android:textColor="#26352A" android:textStyle="bold" android:layout_marginTop="20dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Últimos 7 días (incluido hoy)" android:textSize="14sp" android:textColor="#526458" android:layout_marginBottom="16dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="12dp">
+            <com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="112dp" android:layout_weight="1" android:layout_marginEnd="8dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp" android:gravity="center_vertical" android:background="#FFFFFF">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="—" android:textSize="30sp" android:textColor="#2E7D32" android:id="@+id/tvDispensaciones" android:textStyle="bold" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Dispensaciones" android:textSize="14sp" android:textColor="#26352A" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="112dp" android:layout_weight="1" android:layout_marginStart="4dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp" android:gravity="center_vertical" android:background="#FFFFFF">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="—" android:textSize="30sp" android:textColor="#C62828" android:id="@+id/tvBloqueos" android:textStyle="bold" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Bloqueos de seguridad" android:textSize="14sp" android:textColor="#26352A" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="12dp">
+            <com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="112dp" android:layout_weight="1" android:layout_marginEnd="8dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp" android:gravity="center_vertical" android:background="#FFFFFF">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="—" android:textSize="30sp" android:textColor="#EF6C00" android:id="@+id/tvReinicios" android:textStyle="bold" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Reinicios" android:textSize="14sp" android:textColor="#26352A" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="112dp" android:layout_weight="1" android:layout_marginStart="4dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp" android:gravity="center_vertical" android:background="#FFFFFF">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="—" android:textSize="30sp" android:textColor="#1565C0" android:id="@+id/tvLecturas" android:textStyle="bold" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Lecturas del sensor" android:textSize="14sp" android:textColor="#26352A" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="14dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:background="#FFFFFF">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Dispensaciones por día" android:textSize="17sp" android:textColor="#26352A" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/contenedorGraficoBarras" android:layout_width="match_parent" android:layout_height="220dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="14dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:background="#FFFFFF">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Distribución de lecturas del nivel de comida" android:textSize="17sp" android:textColor="#26352A" android:textStyle="bold" />
+                <FrameLayout android:id="@+id/contenedorGraficoCircular" android:layout_width="match_parent" android:layout_height="220dp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Solo lecturas válidas del sensor; no representa tiempo ni porcentaje del depósito." android:textSize="12sp" android:textColor="#526458" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <ProgressBar android:id="@+id/progressEstadisticas" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:visibility="gone" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Pendiente de cargar datos" android:textSize="14sp" android:textColor="#526458" android:id="@+id/tvEstadoEstadisticas" android:gravity="center" android:layout_marginBottom="12dp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnActualizarEstadisticas" android:layout_width="match_parent" android:layout_height="56dp" android:text="Actualizar estadísticas" android:textColor="#FFFFFF" android:backgroundTint="#2E7D32" android:layout_marginBottom="8dp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnVolverDashboard" android:layout_width="match_parent" android:layout_height="56dp" android:text="Volver al Dashboard" android:textColor="#FFFFFF" android:backgroundTint="#455A64" android:layout_marginBottom="8dp" />
+    </LinearLayout>
+</ScrollView>

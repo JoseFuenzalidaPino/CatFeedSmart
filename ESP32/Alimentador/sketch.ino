@@ -1,4 +1,6 @@
 #include <WiFi.h>
+#include <WiFiClientSecure.h>
+#include <time.h>
 #include <PubSubClient.h>
 #include <ESP32Servo.h>
 
@@ -7,8 +9,36 @@ const char* ssid = "Wokwi-GUEST";
 const char* password = "";
 
 // CONFIGURACION MQTT
-const char* mqtt_server = "broker.hivemq.com";
-const int mqtt_port = 1883;
+const char* mqtt_server = "TU_BROKER_EMQX";
+const int mqtt_port = 8883;
+const char* mqtt_user = "TU_USUARIO_MQTT";
+const char* mqtt_password = "TU_PASSWORD_MQTT";
+
+// CERTIFICADO CA EMQX
+const char* root_ca = R"PEM(
+-----BEGIN CERTIFICATE-----
+MIIDjjCCAnagAwIBAgIQAzrx5qcRqaC7KGSxHQn65TANBgkqhkiG9w0BAQsFADBh
+MQswCQYDVQQGEwJVUzEVMBMGA1UEChMMRGlnaUNlcnQgSW5jMRkwFwYDVQQLExB3
+d3cuZGlnaWNlcnQuY29tMSAwHgYDVQQDExdEaWdpQ2VydCBHbG9iYWwgUm9vdCBH
+MjAeFw0xMzA4MDExMjAwMDBaFw0zODAxMTUxMjAwMDBaMGExCzAJBgNVBAYTAlVT
+MRUwEwYDVQQKEwxEaWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5j
+b20xIDAeBgNVBAMTF0RpZ2lDZXJ0IEdsb2JhbCBSb290IEcyMIIBIjANBgkqhkiG
+9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuzfNNNx7a8myaJCtSnX/RrohCgiN9RlUyfuI
+2/Ou8jqJkTx65qsGGmvPrC3oXgkkRLpimn7Wo6h+4FR1IAWsULecYxpsMNzaHxmx
+1x7e/dfgy5SDN67sH0NO3Xss0r0upS/kqbitOtSZpLYl6ZtrAGCSYP9PIUkY92eQ
+q2EGnI/yuum06ZIya7XzV+hdG82MHauVBJVJ8zUtluNJbd134/tJS7SsVQepj5Wz
+tCO7TG1F8PapspUwtP1MVYwnSlcUfIKdzXOS0xZKBgyMUNGPHgm+F6HmIcr9g+UQ
+vIOlCsRnKPZzFBQ9RnbDhxSJITRNrw9FDKZJobq7nMWxM4MphQIDAQABo0IwQDAP
+BgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBhjAdBgNVHQ4EFgQUTiJUIBiV
+5uNu5g/6+rkS7QYXjzkwDQYJKoZIhvcNAQELBQADggEBAGBnKJRvDkhj6zHd6mcY
+1Yl9PMWLSn/pvtsrF9+wX3N3KjITOYFnQoQj8kVnNeyIv/iPsGEMNKSuIEyExtv4
+NeF22d+mQrvHRAiGfzZ0JFrabA0UWTW98kndth/Jsw1HKj2ZL7tcu7XUIOGZX1NG
+Fdtom/DzMNU+MeKNhJ7jitralj41E6Vf8PlwUHBHQRFXGU7Aj64GxJUTFy8bJZ91
+8rGOmaFvE7FBcf6IKshPECBV1/MUReXgRPTqh5Uykw7+U0b6LJ3/iyK5S9kJRaTe
+pLiaWN0bfVKfjllDiIGknibVb63dDcY3fe0Dkhvld1927jyNxF1WW6LZZm6zNTfl
+MrY=
+-----END CERTIFICATE-----
+)PEM";
 
 const char* topic_estado = "catfeed/demo2026/estado";
 const char* topic_control = "catfeed/demo2026/control";
@@ -53,7 +83,7 @@ unsigned long ultimaDispensacion = 0;
 
 Servo servoComida;
 
-WiFiClient espClient;
+WiFiClientSecure espClient;
 PubSubClient client(espClient);
 
 // OBTENER ESTADO ACTUAL DEL SISTEMA
@@ -147,10 +177,10 @@ bool enviarTelemetria(const char* tipoEvento) {
 void comprobarTelemetria() {
 
   bool cambioNivel =
-    ultimoNivelComida != nivelAnteriorEnviado;
+          ultimoNivelComida != nivelAnteriorEnviado;
 
   bool intervaloCumplido =
-    millis() - ultimaTelemetria >= intervaloTelemetria;
+          millis() - ultimaTelemetria >= intervaloTelemetria;
 
   if (primeraTelemetria ||
       cambioNivel ||
@@ -246,7 +276,7 @@ void callback(char* topic, byte* payload,
     }
   }
 
-  // ACTIVAR ALIMENTADOR
+    // ACTIVAR ALIMENTADOR
   else if (comando == "ACTIVAR") {
 
     if (bloqueoSeguridad) {
@@ -281,7 +311,7 @@ void callback(char* topic, byte* payload,
     enviarHeartbeat();
   }
 
-  // REINICIAR SISTEMA
+    // REINICIAR SISTEMA
   else if (comando == "REINICIAR") {
 
     intentos = 0;
@@ -318,7 +348,7 @@ void conectarMQTT() {
     String clientId = "CatFeedAlimentador-";
     clientId += String(random(0xffff), HEX);
 
-    if (client.connect(clientId.c_str())) {
+    if (client.connect(clientId.c_str(), mqtt_user, mqtt_password)) {
 
       Serial.println("MQTT conectado");
 
@@ -344,7 +374,9 @@ void conectarMQTT() {
     }
     else {
 
-      Serial.println("Error MQTT, reintentando...");
+      Serial.print("Error MQTT, codigo: ");
+      Serial.println(client.state());
+      Serial.println("Reintentando...");
 
       delay(5000);
     }
@@ -462,6 +494,17 @@ void setup() {
 
   Serial.println();
   Serial.println("WiFi conectado");
+
+  // SINCRONIZAR RELOJ ANTES DE VALIDAR TLS
+  configTime(0, 0, "pool.ntp.org", "time.google.com");
+  Serial.println("Sincronizando fecha y hora...");
+  while (time(nullptr) < 1790000000) {
+    delay(1000);
+    Serial.print(".");
+  }
+  Serial.println("\nFecha y hora sincronizadas");
+  espClient.setCACert(root_ca);
+  Serial.println("Validacion TLS habilitada");
 
   client.setServer(mqtt_server, mqtt_port);
   client.setCallback(callback);

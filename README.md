@@ -18,19 +18,19 @@ Proyecto académico – INACAP | Aplicaciones Móviles para IoT
    Incorporar autenticación de usuarios y almacenamiento del historial en Firebase.
    Implementar mecanismos de protección ante intentos repetidos de dispensación.
 4. Tecnologías utilizadas
-   Tecnología	Función
-   ESP32	Control y comunicación de los dispositivos IoT.
-   Wokwi	Simulación de los circuitos electrónicos.
-   C++ / Arduino	Programación de los microcontroladores.
-   Wi-Fi	Conexión inalámbrica a Internet.
-   MQTT / EMQX Cloud	Intercambio autenticado de mensajes mediante TLS (puerto 8883).
-   TLS / certificado CA	Cifrado del transporte y validación del servidor.
-   Android Studio	Desarrollo de la aplicación móvil.
-   Kotlin	Programación de la aplicación Android.
-   XML	Diseño de las interfaces móviles.
-   Firebase Authentication	Registro e inicio de sesión de usuarios.
-   Cloud Firestore	Almacenamiento del historial de actividad.
-   Git y GitHub	Control de versiones y publicación del código fuente.
+   Tecnología   Función
+   ESP32    Control y comunicación de los dispositivos IoT.
+   Wokwi    Simulación de los circuitos electrónicos.
+   C++ / Arduino    Programación de los microcontroladores.
+   Wi-Fi    Conexión inalámbrica a Internet.
+   MQTT / EMQX Cloud    Intercambio autenticado de mensajes mediante TLS (puerto 8883).
+   TLS / certificado CA Cifrado del transporte y validación del servidor.
+   Android Studio   Desarrollo de la aplicación móvil.
+   Kotlin   Programación de la aplicación Android.
+   XML  Diseño de las interfaces móviles.
+   Firebase Authentication  Registro e inicio de sesión de usuarios.
+   Cloud Firestore  Almacenamiento del historial de actividad.
+   Git y GitHub Control de versiones y publicación del código fuente.
 5. Arquitectura del sistema
 ```mermaid
 flowchart LR
@@ -45,14 +45,14 @@ flowchart LR
 ```
 El ESP32 Alimentador realiza las lecturas del sensor y controla el servomotor. El ESP32 Monitoreo recibe los estados del alimentador y permite enviar comandos mediante su consola serial. La aplicación Android también intercambia mensajes con el broker MQTT y almacena la telemetría recibida en Cloud Firestore.
 6. Componentes electrónicos
-   Componente	Cantidad	Función
-   ESP32	2	Procesamiento y comunicación inalámbrica.
-   Sensor ultrasónico HC-SR04	1	Medición de distancia para estimar el nivel de comida.
-   Servomotor SG90	1	Apertura y cierre de la compuerta.
-   LED verde	1	Indicación de comida suficiente.
-   LED rojo	1	Indicación de poca comida y alerta de bloqueo.
-   Resistencias de 220 Ω	2	Limitación de corriente de los LED.
-   Cables de conexión	Varios	Conexión de los componentes.
+   Componente   Cantidad   Función
+   ESP32    2  Procesamiento y comunicación inalámbrica.
+   Sensor ultrasónico HC-SR04   1  Medición de distancia para estimar el nivel de comida.
+   Servomotor SG90  1  Apertura y cierre de la compuerta.
+   LED verde    1  Indicación de comida suficiente.
+   LED rojo 1  Indicación de poca comida y alerta de bloqueo.
+   Resistencias de 220 Ω    2  Limitación de corriente de los LED.
+   Cables de conexión   Varios Conexión de los componentes.
 7. Funcionamiento del alimentador
    Cuando el sensor detecta poca comida, el ESP32 activa el servomotor para abrir y cerrar la compuerta. Si el nivel continúa siendo insuficiente, el sistema puede repetir la dispensación hasta alcanzar un máximo de cinco intentos.
    Si después de los cinco intentos no se recupera el nivel de comida, el sistema entra en un estado de bloqueo de seguridad que impide nuevas dispensaciones automáticas. Esto busca evitar el funcionamiento repetitivo del servomotor cuando el contenedor está vacío o existe un problema de dispensación.
@@ -70,22 +70,22 @@ El ESP32 Alimentador realiza las lecturas del sensor y controla el servomotor. E
    Cierre de sesión.
 9. Comunicación MQTT
    La versión actual utiliza EMQX Cloud mediante MQTT sobre TLS (puerto 8883), en reemplazo del broker público HiveMQ sin cifrado de la versión inicial. Cada componente utiliza credenciales independientes y permisos ACL por tópico. Los ESP32 sincronizan su reloj antes de validar el certificado CA. Android utiliza el certificado CA incluido en sus recursos.
-   Tópico	Alimentador	Monitoreo	Android
-   `catfeed/demo2026/estado`	Publica	Suscribe	Suscribe
-   `catfeed/demo2026/control`	Suscribe	Publica	Publica
-   `catfeed/demo2026/heartbeat`	Publica	—	Suscribe
-   `catfeed/demo2026/telemetria`	Publica	—	Suscribe
+   Tópico   Alimentador    Monitoreo  Android
+   `catfeed/demo2026/estado`    Publica    Suscribe   Suscribe
+   `catfeed/demo2026/control`   Suscribe   Publica    Publica
+   `catfeed/demo2026/heartbeat` Publica    —  Suscribe
+   `catfeed/demo2026/telemetria`    Publica    —  Suscribe
    El heartbeat se envía cada 3 segundos y la telemetría periódica cada 60 segundos, además de los eventos relevantes. Android detecta la ausencia de heartbeat y deshabilita los controles.
-   Tipo de mensaje	Función
-   Estado	Informa el nivel de comida y los estados del sistema.
-   Control	Permite enviar órdenes al alimentador.
-   Heartbeat	Permite comprobar periódicamente la disponibilidad del alimentador.
-   Telemetría	Transmite lecturas y eventos para su almacenamiento.
+   Tipo de mensaje  Función
+   Estado   Informa el nivel de comida y los estados del sistema.
+   Control  Permite enviar órdenes al alimentador.
+   Heartbeat    Permite comprobar periódicamente la disponibilidad del alimentador.
+   Telemetría   Transmite lecturas y eventos para su almacenamiento.
    Comandos disponibles
-   Comando	Función
-   `ACTIVAR`	Habilita el funcionamiento automático si no existe un bloqueo.
-   `DETENER`	Detiene el funcionamiento automático.
-   `REINICIAR`	Restablece el contador de intentos y elimina el bloqueo; se requiere activar nuevamente el alimentador.
+   Comando  Función
+   `ACTIVAR`    Habilita el funcionamiento automático si no existe un bloqueo.
+   `DETENER`    Detiene el funcionamiento automático.
+   `REINICIAR`  Restablece el contador de intentos y elimina el bloqueo; se requiere activar nuevamente el alimentador.
 10. Firebase y almacenamiento de datos
     Firebase Authentication permite identificar a los usuarios mediante correo electrónico y contraseña o una cuenta de Google.
     Cloud Firestore almacena el historial de actividad asociado al identificador de cada usuario autenticado.
@@ -152,7 +152,7 @@ CatFeedSmart/
     Clonar el repositorio:
 ```bash
    git clone https://github.com/JoseFuenzalidaPino/CatFeedSmart.git
-   ```
+```
 Abrir la carpeta `CatFeedSmart` en Android Studio.
 Crear o utilizar un proyecto Firebase autorizado y registrar la aplicación Android con el paquete `com.example.catfeedsmart`.
 Habilitar los proveedores de autenticación de correo electrónico/contraseña y Google.
@@ -164,11 +164,11 @@ Agregar al archivo `local.properties` de la raíz, sin eliminar `sdk.dir`, los s
    mqtt.broker=ssl://TU_BROKER_EMQX:8883
    mqtt.username=TU_USUARIO_MQTT
    mqtt.password=TU_PASSWORD_MQTT
-   ```
+```
 Verificar que `app/src/main/res/raw/emqxsl_ca.crt` corresponda a la CA del broker configurado.
 Sincronizar Gradle y ejecutar la aplicación desde Android Studio. No publicar `local.properties` ni credenciales reales.
 Ejecución de las simulaciones
-Crear o configurar dos proyectos ESP32 en Wokwi utilizando los archivos de `ESP32/Alimentador/` y `ESP32/Monitoreo/`. Sustituir los valores de ejemplo de `mqtt_server`, `mqtt_user` y `mqtt_password` en cada copia de ejecución y utilizar el certificado CA correspondiente. No compartir proyectos que contengan credenciales reales.
+Abrir los enlaces TLS del apartado 14 o configurar dos proyectos ESP32 en Wokwi utilizando los archivos de `ESP32/Alimentador/` y `ESP32/Monitoreo/`. Sustituir los valores de ejemplo de `mqtt_server`, `mqtt_user` y `mqtt_password` en cada copia de ejecución y utilizar el certificado CA correspondiente. No compartir proyectos que contengan credenciales reales.
 Iniciar la simulación del alimentador y esperar su conexión a Wi-Fi y MQTT.
 Iniciar la simulación de monitoreo.
 Ejecutar la aplicación Android e iniciar sesión.
@@ -176,36 +176,30 @@ Comprobar el estado de conexión y modificar la distancia del sensor ultrasónic
 Probar los comandos remotos y consultar el historial de actividad.
 Los tres componentes deben utilizar el mismo broker y tópicos compatibles, pero credenciales independientes. Las copias publicadas requieren configuración local antes de ejecutarse.
 14. Simulaciones en Wokwi
-    Los archivos de simulación de la versión TLS se encuentran en las carpetas `ESP32/Alimentador/` y `ESP32/Monitoreo/`. Los enlaces siguientes corresponden a la versión histórica sin TLS y se conservan únicamente como referencia de los circuitos, no para ejecutar la versión segura:
-    ESP32 CatFeed Alimentador (versión inicial)
-    ESP32 CatFeed Monitoreo (versión inicial)
-    Los enlaces a las simulaciones TLS con credenciales reales no se publican por seguridad.
+
+Los proyectos definitivos utilizan MQTT sobre TLS mediante EMQX Cloud (puerto 8883), autenticación individual y validación del certificado CA.
+ESP32 CatFeed Alimentador TLS
+ESP32 CatFeed Monitoreo TLS
+Los archivos de ambas simulaciones se encuentran en `ESP32/Alimentador/` y `ESP32/Monitoreo/`.
+Antes de compartir las simulaciones, verificar que no contengan credenciales reales. Para ejecutarlas, configurar las credenciales correspondientes en una copia privada.
+
 15. Autor
     José Fuenzalida  
     INACAP – Aplicaciones Móviles para IoT  
     2026
----
-Proyecto desarrollado con fines académicos para demostrar la integración de microcontroladores, comunicación inalámbrica, aplicaciones móviles y servicios en la nube.
-
-## Módulo de estadísticas y escalabilidad
-
-CatFeed Smart incorpora un módulo de estadísticas que permite visualizar y analizar los registros almacenados en Firebase Cloud Firestore durante los últimos siete días.
-
-### Funcionalidades
-
-- Contador de dispensaciones de alimento.
-- Contador de bloqueos de seguridad.
-- Contador de reinicios del sistema.
-- Contador de lecturas del sensor ultrasónico.
-- Gráfico de barras de dispensaciones por día.
-- Gráfico circular de distribución de lecturas del nivel de comida.
-- Actualización manual de estadísticas.
-- Consulta de registros asociados al usuario autenticado.
-
-### Escalabilidad
-
-La incorporación de este módulo demuestra la capacidad del sistema para integrar nuevas funcionalidades aprovechando la arquitectura y los datos existentes, sin modificar el funcionamiento de los microcontroladores ni la comunicación MQTT mediante TLS.
-
-Su estructura modular permite incorporar futuras mejoras, como reportes mensuales, alertas inteligentes, análisis de tendencias y nuevos indicadores.
-
-Actualmente, el módulo analiza hasta 1.000 registros recientes y advierte cuando los resultados pueden estar incompletos. Como mejora futura, se contempla implementar consultas paginadas o datos agregados para gestionar mayores volúmenes de información.
+    Proyecto desarrollado con fines académicos para demostrar la integración de microcontroladores, comunicación inalámbrica, aplicaciones móviles y servicios en la nube.
+    Módulo de estadísticas y escalabilidad
+    CatFeed Smart incorpora un módulo de estadísticas que permite visualizar y analizar los registros almacenados en Firebase Cloud Firestore durante los últimos siete días.
+    Funcionalidades
+    Contador de dispensaciones de alimento.
+    Contador de bloqueos de seguridad.
+    Contador de reinicios del sistema.
+    Contador de lecturas del sensor ultrasónico.
+    Gráfico de barras de dispensaciones por día.
+    Gráfico circular de distribución de lecturas del nivel de comida.
+    Actualización manual de estadísticas.
+    Consulta de registros asociados al usuario autenticado.
+    Escalabilidad
+    La incorporación de este módulo demuestra la capacidad del sistema para integrar nuevas funcionalidades aprovechando la arquitectura y los datos existentes, sin modificar el funcionamiento de los microcontroladores ni la comunicación MQTT mediante TLS.
+    Su estructura modular permite incorporar futuras mejoras, como reportes mensuales, alertas inteligentes, análisis de tendencias y nuevos indicadores.
+    Actualmente, el módulo analiza hasta 1.000 registros recientes y advierte cuando los resultados pueden estar incompletos. Como mejora futura, se contempla implementar consultas paginadas o datos agregados para gestionar mayores volúmenes de información.

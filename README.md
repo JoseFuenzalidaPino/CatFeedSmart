@@ -175,13 +175,22 @@ Ejecutar la aplicación Android e iniciar sesión.
 Comprobar el estado de conexión y modificar la distancia del sensor ultrasónico en Wokwi para simular diferentes niveles de comida.
 Probar los comandos remotos y consultar el historial de actividad.
 Los tres componentes deben utilizar el mismo broker y tópicos compatibles, pero credenciales independientes. Las copias publicadas requieren configuración local antes de ejecutarse.
-14. Simulaciones en Wokwi
+## 14. Simulaciones en Wokwi
 
 Los proyectos definitivos utilizan MQTT sobre TLS mediante EMQX Cloud (puerto 8883), autenticación individual y validación del certificado CA.
-ESP32 CatFeed Alimentador TLS
-ESP32 CatFeed Monitoreo TLS
-Los archivos de ambas simulaciones se encuentran en `ESP32/Alimentador/` y `ESP32/Monitoreo/`.
+
+### Enlaces a las simulaciones
+
+- [ESP32 CatFeed Alimentador TLS](https://wokwi.com/projects/483029421733049345)
+- [ESP32 CatFeed Monitoreo TLS](https://wokwi.com/projects/483029589430813697)
+
+Los archivos de ambas simulaciones se encuentran en:
+
+- `ESP32/Alimentador/`
+- `ESP32/Monitoreo/`
+
 Antes de compartir las simulaciones, verificar que no contengan credenciales reales. Para ejecutarlas, configurar las credenciales correspondientes en una copia privada.
+
 
 15. Autor
     José Fuenzalida  
